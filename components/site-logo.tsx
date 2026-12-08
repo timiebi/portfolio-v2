@@ -1,22 +1,18 @@
 type Props = {
   className?: string;
-  /** Larger mark for footer / hero */
+  /** `header` sits on paper; `footer` sits on ink (footer, mobile menu) */
   variant?: "header" | "footer";
 };
 
 /**
- * Signal mark — a rising path with two nodes.
- * Not letters. Reads as motion / making / shipping.
+ * "T." monogram — a bold geometric T on an ink tile, with a vermilion full stop,
+ * echoing the "Timiebi." wordmark and the "KOSU." headline.
+ * The dot nudges on hover when the parent has `group/logo`.
  */
 export function SiteLogo({ className = "", variant = "header" }: Props) {
-  const size =
-    variant === "footer"
-      ? "h-11 w-11 sm:h-12 sm:w-12"
-      : "h-9 w-9 shrink-0 sm:h-10 sm:w-10";
-
-  const plate = variant === "footer" ? "fill-white" : "fill-foreground";
-  const mark = variant === "footer" ? "fill-black" : "fill-background";
-  const stroke = variant === "footer" ? "stroke-black" : "stroke-background";
+  const size = variant === "footer" ? "h-11 w-11 sm:h-12 sm:w-12" : "h-9 w-9 shrink-0 sm:h-10 sm:w-10";
+  const plate = variant === "footer" ? "fill-paper" : "fill-foreground";
+  const letter = variant === "footer" ? "fill-ink" : "fill-background";
 
   return (
     <svg
@@ -26,15 +22,17 @@ export function SiteLogo({ className = "", variant = "header" }: Props) {
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden
     >
-      <rect x="1" y="1" width="38" height="38" rx="12" className={plate} />
-      <path
-        d="M11 26.2C12.4 17.8 20.2 12.2 28.4 13.8"
-        className={stroke}
-        strokeWidth="2.5"
-        strokeLinecap="round"
+      <rect x="1" y="1" width="38" height="38" rx="11" className={plate} />
+      {/* T */}
+      <rect x="8.5" y="10" width="18" height="5" rx="0.6" className={letter} />
+      <rect x="15" y="10" width="5" height="20" rx="0.6" className={letter} />
+      {/* Full stop */}
+      <circle
+        cx="28.5"
+        cy="26.5"
+        r="3.6"
+        className="fill-highlight transition-transform duration-700 ease-out-soft [transform-box:fill-box] [transform-origin:center] group-hover/logo:-translate-y-1 group-hover/logo:scale-110"
       />
-      <circle cx="11" cy="26.2" r="2.05" className={mark} />
-      <circle cx="28.6" cy="13.7" r="2.85" className={mark} />
     </svg>
   );
 }

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { ArticleCard } from "@/components/article-card";
 import { FadeIn } from "@/components/fade-in";
 import { SectionHeading } from "@/components/section-heading";
 import { articles } from "@/lib/articles";
-import { bodySmall, cardTitle, monoTag, projectMetaRow } from "@/lib/typography";
 
 export const metadata: Metadata = {
   title: "Insights",
@@ -11,57 +11,43 @@ export const metadata: Metadata = {
 };
 
 export default function InsightsPage() {
+  const [latest, ...rest] = articles;
+
   return (
-    <div className="mx-auto max-w-3xl min-w-0">
-      <FadeIn>
-        <SectionHeading
-          index="Writing"
-          title="Engineering insights"
-          description=""
-        />
-      </FadeIn>
+    <div className="min-w-0">
+      <SectionHeading
+        index="Writing"
+        title="Insights"
+        titleId="insights-heading"
+        description="Part technical notes to my future self, part thoughts on building things that last."
+      />
 
-      <div className="mt-8 space-y-12 sm:mt-12 md:space-y-16">
-        {articles.map((article, i) => (
-          <FadeIn key={article.href} delay={0.06 * (i + 1)}>
-            <article className="group relative space-y-3 border-l-2 border-border/60 pl-5 transition-colors hover:border-highlight focus-within:border-highlight">
-              <div className={projectMetaRow}>
-                <span>{article.date}</span>
-                <span className="text-border" aria-hidden>
-                  ·
-                </span>
-                <span>{article.readTime}</span>
-              </div>
+      {latest ? (
+        <FadeIn delay={0.2}>
+          <ArticleCard article={latest} index={0} total={articles.length} variant="feature" />
+        </FadeIn>
+      ) : null}
 
-              <h3 className={`${cardTitle} transition-colors group-hover:text-highlight`}>
-                <a
-                  href={article.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="outline-hidden focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2"
-                >
-                  {article.title}
-                </a>
-              </h3>
-
-              <p className={`${bodySmall} max-w-2xl`}>
-                {article.description}
-              </p>
-
-              <div className="flex flex-wrap gap-1.5 pt-2" aria-label="Article topics">
-                {article.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className={`inline-flex rounded-md border border-border/80 bg-surface px-2 py-0.5 dark:bg-surface-elevated/40 ${monoTag}`}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </article>
+      {rest.length > 0 ? (
+        <>
+          <FadeIn className="mb-6 mt-20 flex items-center gap-4 sm:mt-24">
+            <p className="text-[0.9375rem] font-semibold tracking-[-0.015em] text-foreground">More articles</p>
+            <span className="h-px flex-1 bg-foreground/25" aria-hidden />
           </FadeIn>
-        ))}
-      </div>
+
+          <div className="grid border-l border-t border-foreground/25 sm:grid-cols-2 lg:grid-cols-3">
+            {rest.map((article, i) => (
+              <FadeIn
+                key={article.href}
+                delay={0.08 * (i % 3)}
+                className="border-b border-r border-foreground/25 transition-colors duration-700 hover:bg-surface-elevated/70"
+              >
+                <ArticleCard article={article} index={i + 1} total={articles.length} />
+              </FadeIn>
+            ))}
+          </div>
+        </>
+      ) : null}
     </div>
   );
 }

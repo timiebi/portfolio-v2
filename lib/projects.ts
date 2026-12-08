@@ -23,18 +23,9 @@ export const projects: Project[] = [
   {
     title: "Gesi",
     description:
-      "The Living Archive — stories, timelines, cultures, and exhibitions. Next.js on Vercel with a NestJS backend: Prisma on PostgreSQL, JWT auth, Swagger, Cloudinary, and mail. ⌘K search, themes, contributor flows.",
+      "A living archive of African stories, timelines, cultures and exhibitions — easy to explore, easy to contribute to.",
     href: "https://gesi.africa",
-    tags: [
-      "Next.js",
-      "NestJS",
-      "Prisma",
-      "PostgreSQL",
-      "Docker",
-      "AWS",
-      "TypeScript",
-      "TanStack Query",
-    ],
+    tags: ["Next.js", "TypeScript"],
     year: "2025",
     role: "Startup · fullstack",
     layout: "featured",
@@ -44,13 +35,12 @@ export const projects: Project[] = [
     imageWidth: 1280,
     imageHeight: 708,
   },
-
   {
     title: "Bamboo Securities",
     description:
-      "Institutional-grade asset management. Manage customers, automate trade execution, and monitor growth in real time.",
+      "An asset management terminal for teams to manage customers, handle trades and follow growth as it happens.",
     href: "https://terminal.bamboosecurities.com/",
-    tags: [ "React","vite", "Styled Components", "TypeScript"],
+    tags: ["React", "Styled Components", "TypeScript"],
     year: "2024",
     role: "Lead Frontend Engineer",
     layout: "featured",
@@ -59,43 +49,12 @@ export const projects: Project[] = [
     imageWidth: 1920,
     imageHeight: 956,
   },
-
-  
   {
-    title: "Siteflow",
-    description:
-      "Cross-industry project management: workspaces, teams, projects, deadlines, and notifications. Next.js on Vercel, PostgreSQL, light/dark UI.",
-    href: "https://project-management-neon-ten.vercel.app/",
-    tags: ["Next.js", "React", "PostgreSQL", "TypeScript", "PWA"],
-    year: "2026",
-    role: "Personal · fullstack",
-    layout: "featured",
-    visual: "from-cyan-500/20 via-teal-600/15 to-emerald-500/15",
-    image: "/projects/project-management-light.jpg",
-    imageWidth: 1600,
-    imageHeight: 884,
-  },
-    {
-    title: "TidiViews",
-    description:
-      "TIDIVIEWS mobile is a smartphone-based coastal wave monitoring platform designed to make wave data accessible anywhere in the world.",
-    href: "https://tidiviews-website.vercel.app/",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "React Native", "Expo", "postgres"],
-    year: "2026",
-    role: "Lead Software Engineer",
-    layout: "featured",
-    visual: "from-cyan-500/20 via-teal-600/15 to-emerald-500/15",
-    image: "/projects/tidyviews.png",
-    imageWidth: 3358,
-    imageHeight: 1854,
-  },
- 
-    {
     title: "Shooters Hubbie",
     description:
-      "Private client galleries for photographers — photos and films straight from Google Drive or Hubbie Storage. Clients favorite, select, and leave notes without an account; password-protected, expiring links, logged downloads, and seven studio palettes.",
+      "Private client galleries for photographers. Clients view, pick favourites and leave notes — no account needed.",
     href: "https://shootershubbie.com/",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Google Drive API", "Vercel"],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
     year: "2026",
     role: "Personal · fullstack",
     layout: "featured",
@@ -105,12 +64,40 @@ export const projects: Project[] = [
     imageWidth: 1280,
     imageHeight: 762,
   },
-    {
+  {
+    title: "Siteflow",
+    description:
+      "Project management for any industry — workspaces, teams, deadlines and updates, all in one place.",
+    href: "https://project-management-neon-ten.vercel.app/",
+    tags: ["Next.js", "React", "TypeScript"],
+    year: "2026",
+    role: "Personal · fullstack",
+    layout: "featured",
+    visual: "from-cyan-500/20 via-teal-600/15 to-emerald-500/15",
+    image: "/projects/project-management-light.jpg",
+    imageWidth: 1600,
+    imageHeight: 884,
+  },
+  {
+    title: "TidiViews",
+    description:
+      "Coastal wave monitoring from a smartphone, making wave data easy to reach wherever you are.",
+    href: "https://tidiviews-website.vercel.app/",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "React Native", "Expo"],
+    year: "2026",
+    role: "Lead Software Engineer",
+    layout: "featured",
+    visual: "from-cyan-500/20 via-teal-600/15 to-emerald-500/15",
+    image: "/projects/tidyviews.png",
+    imageWidth: 3358,
+    imageHeight: 1854,
+  },
+  {
     title: "MailRelay",
     description:
-      "Email API in front of Resend — save one Resend key, issue MailRelay keys, then send from Apps Script, Node, or any app without pasting Resend everywhere. Dashboard auth, a POST send endpoint, and examples for invoices, alerts, and reports.",
+      "A simple way to send email from any app or script, with one place to manage everything.",
     href: "https://maailrelay-hfrq.vercel.app/",
-    tags: ["Next.js", "TypeScript", "Resend", "Tailwind CSS", "Vercel"],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
     year: "2026",
     role: "Lead Software Engineer",
     layout: "featured",
@@ -119,13 +106,12 @@ export const projects: Project[] = [
     imageWidth: 1024,
     imageHeight: 565,
   },
-
   {
     title: "Social Villagers Development Initiative",
     description:
-      "Building sustainable, self-reliant communities through education, health, socio-economic empowerment, and the power of young people working together in Nigeria.",
+      "Helping communities in Nigeria grow through education, health, empowerment and young people working together.",
     href: "https://socialvillagers.org/",
-    tags: ["Next.js", "TypeScript", "Radix UI", "Framer Motion", "Tailwind CSS", "google"],
+    tags: ["Next.js", "TypeScript", "Radix UI", "Framer Motion", "Tailwind CSS"],
     year: "2026",
     role: "Lead Software Engineer",
     layout: "featured",
@@ -134,10 +120,10 @@ export const projects: Project[] = [
     imageWidth: 3358,
     imageHeight: 1854,
   },
-   {
+  {
     title: "AfriStock",
     description:
-      "Marketplace for authentic African photography — discovery, uploads, and seller-friendly flows. Next.js with Radix UI, Framer Motion, Recharts, and light/dark themes on Vercel.",
+      "A marketplace for authentic African photography — find great images or sell your own.",
     href: "https://afristock-eight.vercel.app/",
     tags: ["Next.js", "React", "TypeScript", "Radix UI", "Framer Motion", "Tailwind CSS"],
     year: "2026",

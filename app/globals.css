@@ -2,28 +2,45 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Palette — "Bone & Vermilion"
+ * Paper ground, ink type, a single loud accent; mustard/orange as rare second notes.
+ */
 :root {
-  --background: #fafafa;
-  --foreground: #0a0a0a;
-  --muted: #737373;
-  --border: #e5e5e5;
-  --surface: #f4f4f5;
-  --surface-elevated: #ffffff;
-  --accent: #0a0a0a;
-  --highlight: #0891b2;
-  --highlight-muted: color-mix(in oklab, var(--highlight) 35%, transparent);
+  --background: #ece7de;
+  --foreground: #141311;
+  --muted: #6b655b;
+  --border: #cbc3b5;
+  --surface: #e3ddd2;
+  --surface-elevated: #f4f0e9;
+  --accent: #141311;
+  --highlight: #e2492a;
+  /* Accent for small text — passes 4.5:1 on paper */
+  --highlight-ink: #b5371a;
+  --mustard: #e0a526;
+  --orange: #f2913a;
+  --forest: #2f4a3f;
+  --ink: #141311;
+  --paper: #ece7de;
+  --shadow-soft: 0 1px 2px rgb(20 19 17 / 0.04), 0 12px 32px -12px rgb(20 19 17 / 0.18);
+  --highlight-muted: color-mix(in oklab, var(--highlight) 30%, transparent);
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --muted: #a1a1aa;
-  --border: #27272a;
-  --surface: #18181b;
-  --surface-elevated: #1c1c1f;
-  --accent: #fafafa;
-  --highlight: #22d3ee;
-  --highlight-muted: color-mix(in oklab, var(--highlight) 28%, transparent);
+  --background: #11100e;
+  --foreground: #ece7de;
+  --muted: #9c958a;
+  --border: #2e2b26;
+  --surface: #191815;
+  --surface-elevated: #211f1b;
+  --accent: #ece7de;
+  --highlight: #ff5b33;
+  --highlight-ink: #ff7a57;
+  --mustard: #eab23a;
+  --orange: #f59e4b;
+  --forest: #3c5c4f;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 36px -14px rgb(0 0 0 / 0.7);
+  --highlight-muted: color-mix(in oklab, var(--highlight) 32%, transparent);
 }
 
 @theme inline {
@@ -35,11 +52,19 @@
   --color-surface-elevated: var(--surface-elevated);
   --color-accent: var(--accent);
   --color-highlight: var(--highlight);
+  --color-highlight-ink: var(--highlight-ink);
   --color-highlight-muted: var(--highlight-muted);
-  --font-sans: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-hand: var(--font-caveat), ui-serif, cursive;
+  --color-mustard: var(--mustard);
+  --color-orange: var(--orange);
+  --color-forest: var(--forest);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --shadow-soft: var(--shadow-soft);
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
@@ -49,10 +74,9 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "ss01" 1;
 }
 
-/* Semantic cursors when the custom cursor is off (touch, coarse pointer, reduced motion) */
 @layer base {
   a[href]:not([aria-disabled="true"]),
   button:not(:disabled),
@@ -62,10 +86,7 @@ body {
   select:not(:disabled),
   input[type="checkbox"]:not(:disabled),
   input[type="radio"]:not(:disabled),
-  input[type="file"]:not(:disabled),
   input[type="submit"]:not(:disabled),
-  input[type="button"]:not(:disabled),
-  input[type="reset"]:not(:disabled),
   [data-cursor-hover] {
     cursor: pointer;
   }
@@ -74,74 +95,208 @@ body {
   [aria-disabled="true"] {
     cursor: not-allowed;
   }
-
-  input[type="text"]:not(:disabled),
-  input[type="email"]:not(:disabled),
-  input[type="search"]:not(:disabled),
-  input[type="url"]:not(:disabled),
-  input[type="tel"]:not(:disabled),
-  input[type="number"]:not(:disabled),
-  input[type="password"]:not(:disabled),
-  input[type="date"]:not(:disabled),
-  input[type="datetime-local"]:not(:disabled),
-  input[type="time"]:not(:disabled),
-  input[type="month"]:not(:disabled),
-  input[type="week"]:not(:disabled),
-  textarea:not(:disabled),
-  [contenteditable="true"]:not([contenteditable="false"]) {
-    cursor: text;
-  }
 }
 
 ::selection {
-  background: var(--highlight-muted);
-  color: var(--foreground);
+  background: var(--highlight);
+  color: var(--paper);
 }
 
 .font-display {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-optical-sizing: auto;
-  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "ss01" 1;
 }
 
-.font-hand {
-  font-family: var(--font-hand);
-  font-weight: 500;
-  font-feature-settings: "kern" 1, "calt" 1;
+.font-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
 }
 
-/* Page grid — layer on body (use with bg-background) so it covers the full viewport (incl. home rail) */
-.bg-grid-faint {
-  background-image: linear-gradient(
-      to right,
-      color-mix(in oklab, var(--border) 48%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--border) 48%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 72px 72px;
-  /* Pin grid to the viewport so it doesn’t scroll with page content */
-  background-attachment: fixed, fixed;
+/* Contact page keeps Manrope */
+/* ───────────────────────── Textures ───────────────────────── */
+
+/* Paper grain — fixed over everything, never intercepts input */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.07;
+  /* Own layer, no blend mode — keeps scrolling cheap */
+  transform: translateZ(0);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.dark .bg-grid-faint {
-  background-image: linear-gradient(
-      to right,
-      color-mix(in oklab, var(--border) 18%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--border) 18%, transparent) 1px,
-      transparent 1px
-    );
+.dark .grain::after {
+  opacity: 0.08;
+  filter: invert(1);
 }
 
-/* Home vertical ticker — scrolls up; duplicate block in markup for seamless loop */
+/* Halftone dots in currentColor */
+.halftone {
+  background-image: radial-gradient(currentColor 1.15px, transparent 1.45px);
+  background-size: 7px 7px;
+}
+
+.halftone-lg {
+  background-image: radial-gradient(currentColor 2px, transparent 2.4px);
+  background-size: 11px 11px;
+}
+
+/* Halftone that dissolves toward one corner */
+.halftone-fade {
+  -webkit-mask-image: linear-gradient(135deg, black 10%, transparent 85%);
+  mask-image: linear-gradient(135deg, black 10%, transparent 85%);
+}
+
+/* Barcode / stripes */
+.stripes {
+  background-image: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 6px);
+}
+
+.stripes-h {
+  background-image: repeating-linear-gradient(0deg, currentColor 0 1.5px, transparent 1.5px 6px);
+}
+
+/* Outlined display text */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+}
+
+/* Full-bleed band inside the constrained shell */
+.full-bleed {
+  margin-inline: calc(50% - 50vw);
+  width: 100vw;
+}
+
+/* Numbered paragraphs — (01) (02) (03) */
+.numbered {
+  counter-reset: para;
+}
+
+.numbered > p {
+  counter-increment: para;
+}
+
+.numbered > p::before {
+  content: "(0" counter(para) ")";
+  display: block;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--highlight-ink);
+}
+
+/* ───────────────────────── Motion ───────────────────────── */
+
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee-x var(--marquee-duration, 38s) linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Slow, steady rotation — the badge and the orbit dot */
+.spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+.orbit {
+  animation: spin-slow 24s linear infinite;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.float-y {
+  animation: float-y 9s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.65);
+    opacity: 0.6;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .spin-slow,
+  .orbit,
+  .float-y,
+  .pulse-dot {
+    animation: none;
+  }
+}
+
+/* Primary nav: horizontal scroll on very narrow viewports */
+.nav-scroll-x {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.nav-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--foreground) 22%, transparent);
+  border-radius: 9999px;
+  border: 2px solid var(--background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--highlight);
+}
+
+/* Legacy ticker (home-rail) — kept so the component still renders if reused */
 @keyframes home-ticker-up {
   from {
     transform: translate3d(0, 0, 0);
@@ -153,120 +308,18 @@ body {
 
 .home-ticker-track {
   animation: home-ticker-up var(--home-ticker-duration, 55s) linear infinite;
-  will-change: transform;
 }
 
-.home-ticker-wrap:hover .home-ticker-track {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-ticker-track {
-    animation: none;
-    transform: none;
-  }
-}
-
-/* Fade ticker text at edges without an opaque overlay (grid stays visible behind rail) */
 .home-ticker-mask {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 9%,
-    black 91%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 9%,
-    black 91%,
-    transparent 100%
-  );
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 9%, black 91%, transparent 100%);
 }
 
-/* Primary nav: horizontal scroll on very narrow viewports */
-.nav-scroll-x {
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.nav-scroll-x::-webkit-scrollbar {
-  display: none;
-}
-
-/* Custom scrollbars across the site */
-::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, var(--border) 45%, transparent);
-  border-radius: 9999px;
-  border: 2px solid var(--background);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in oklab, var(--highlight) 35%, transparent);
-}
-
-/* Floating Backdrop animations */
-@keyframes light-blob-float {
-  0%, 100% {
-    transform: translate3d(-50%, -1%, 0) scale(1);
-    opacity: 0.8;
+/* Heading rule draws left → right */
+@keyframes rule-draw {
+  from {
+    transform: scaleX(0);
   }
-  50% {
-    transform: translate3d(-48%, 2%, 0) scale(1.04);
-    opacity: 0.95;
-  }
-}
-
-@keyframes dark-backdrop-float {
-  0%, 100% {
-    transform: scale(1.05) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: scale(1.08) translate3d(0.8%, 1.2%, 0);
-  }
-}
-
-.animate-light-blob {
-  animation: light-blob-float 22s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.animate-dark-backdrop {
-  animation: dark-backdrop-float 28s ease-in-out infinite;
-  will-change: transform;
-}
-
-@keyframes hero-blob-drift {
-  0%,
-  100% {
-    transform: rotate(0deg) scale(1);
-  }
-  50% {
-    transform: rotate(8deg) scale(1.04);
-  }
-}
-
-.hero-blob {
-  animation: hero-blob-drift 18s ease-in-out infinite;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-blob {
-    animation: none;
+  to {
+    transform: scaleX(1);
   }
 }

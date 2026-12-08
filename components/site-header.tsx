@@ -1,11 +1,13 @@
 "use client";
 
+import { ArrowUpRight, CloseIcon } from "@/components/icons";
+import { ScrollProgress } from "@/components/motion";
 import { SiteLogo } from "@/components/site-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { siteShell } from "@/lib/layout";
 import { mainNav, routes } from "@/lib/routes";
 import { site } from "@/lib/site";
-import { brandMark, eyebrowHighlight, navLink } from "@/lib/typography";
+import { brandMark, navLink } from "@/lib/typography";
 import { useHydrated } from "@/lib/use-hydrated";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLenis } from "lenis/react";
@@ -13,6 +15,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+
+const ease = [0.16, 1, 0.3, 1] as const;
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -47,25 +51,22 @@ export function SiteHeader() {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 1024) {
-        setIsOpen(false);
-      }
+      if (window.innerWidth >= 1024) setIsOpen(false);
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
     };
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsOpen(false);
-      }
-    };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   const closeMenu = () => setIsOpen(false);
+  const isActive = (href: string) =>
+    href === routes.home ? pathname === href : pathname.startsWith(href);
 
   const menu =
     mounted &&
@@ -77,137 +78,147 @@ export function SiteHeader() {
             role="dialog"
             aria-modal="true"
             aria-label="Main menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[100] flex h-[100dvh] w-full flex-col bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] lg:hidden"
+            initial={{ clipPath: "circle(0% at 100% 0%)" }}
+            animate={{ clipPath: "circle(150% at 100% 0%)" }}
+            exit={{ clipPath: "circle(0% at 100% 0%)" }}
+            transition={{ duration: 0.8, ease }}
+            className="fixed inset-0 z-[100] flex h-[100dvh] w-full flex-col overflow-hidden bg-ink pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-paper lg:hidden"
           >
-            <div
-              className={`flex min-h-16 shrink-0 items-center justify-between gap-3 sm:min-h-[4.5rem] ${siteShell}`}
-            >
+            <motion.span
+              className="pointer-events-none absolute -bottom-[18vw] -right-[24vw] aspect-square w-[78vw] rounded-full bg-highlight"
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 1.2, delay: 0.15, ease }}
+              aria-hidden
+            />
+            <span
+              className="halftone pointer-events-none absolute bottom-[12%] left-[-6%] h-40 w-48 text-paper/25"
+              aria-hidden
+            />
+
+            <div className={`relative flex min-h-16 shrink-0 items-center justify-between gap-3 border-b border-paper/15 ${siteShell}`}>
               <Link
                 href={routes.home}
                 onClick={closeMenu}
-                className={`group/logo flex w-fit min-w-0 shrink cursor-pointer items-center gap-2.5 ${brandMark} sm:gap-3`}
+                className={`group/logo flex min-w-0 items-center gap-2.5 ${brandMark} text-paper`}
               >
-                <SiteLogo className="shrink-0" />
+                <SiteLogo variant="footer" className="h-9 w-9" />
                 <span className="truncate">{site.brand}</span>
               </Link>
-
               <button
                 type="button"
                 onClick={closeMenu}
-                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border/80 bg-surface text-foreground transition-colors hover:bg-background/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight dark:bg-surface-elevated/80"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-paper/25 text-paper transition-colors hover:bg-paper hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
                 aria-label="Close main menu"
               >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  aria-hidden
-                >
-                  <path d="M18 6 6 18" />
-                  <path d="m6 6 12 12" />
-                </svg>
+                <CloseIcon size={18} />
               </button>
             </div>
 
-            <div className="flex min-h-0 flex-1 flex-col justify-between overflow-y-auto overscroll-contain p-6 sm:p-8">
-              <nav aria-label="Mobile Navigation" className="flex flex-col gap-6 pt-4">
-                <ul className="flex flex-col gap-5">
+            <div className={`relative flex min-h-0 flex-1 flex-col justify-between overflow-y-auto overscroll-contain py-8 ${siteShell}`}>
+              <nav aria-label="Mobile navigation">
+                <ul className="flex flex-col">
                   {mainNav.map((item, i) => {
-                    const active = pathname === item.href;
+                    const active = isActive(item.href);
                     return (
-                      <motion.li
-                        key={item.href}
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: i * 0.08, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                      >
-                        <Link
-                          href={item.href}
-                          onClick={closeMenu}
-                          aria-current={active ? "page" : undefined}
-                          className={`font-display text-[clamp(2rem,8vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight ${
-                            active ? "text-foreground" : "text-foreground/80 hover:text-foreground"
-                          }`}
+                      <li key={item.href} className="overflow-hidden border-b border-paper/15">
+                        <motion.div
+                          initial={{ y: "100%" }}
+                          animate={{ y: "0%" }}
+                          transition={{ delay: 0.2 + i * 0.06, duration: 0.9, ease }}
                         >
-                          {item.label}
-                        </Link>
-                      </motion.li>
+                          <Link
+                            href={item.href}
+                            onClick={closeMenu}
+                            aria-current={active ? "page" : undefined}
+                            className="group flex items-baseline gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight"
+                          >
+                            <span
+                              className={`font-display text-[clamp(2.6rem,13vw,4.5rem)] font-black uppercase leading-[0.9] tracking-[-0.06em] transition-colors duration-500 ${
+                                active ? "text-highlight" : "text-paper group-hover:text-highlight"
+                              }`}
+                            >
+                              {item.label}
+                            </span>
+                          </Link>
+                        </motion.div>
+                      </li>
                     );
                   })}
                 </ul>
               </nav>
 
               <motion.div
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: mainNav.length * 0.08,
-                  duration: 0.4,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="space-y-6 border-t border-border/60 pt-6"
+                transition={{ delay: 0.6, duration: 0.8, ease }}
+                className="relative mt-10 space-y-2"
               >
-                <div className="space-y-1.5">
-                  <p className={eyebrowHighlight}>Direct Email</p>
-                  <a
-                    href={`mailto:${site.email}`}
-                    className="block break-all font-sans text-lg font-medium leading-snug tracking-[-0.015em] text-foreground transition-colors hover:text-highlight"
-                  >
-                    {site.email}
-                  </a>
-                </div>
+                <p className="text-[0.875rem] font-medium text-paper/60">Or email me</p>
+                <a
+                  href={`mailto:${site.email}`}
+                  className="block break-all font-serif text-2xl italic leading-snug text-paper transition-colors hover:text-highlight"
+                >
+                  {site.email}
+                </a>
               </motion.div>
             </div>
           </motion.div>
         ) : null}
       </AnimatePresence>,
-      document.getElementById("site-overlays") ?? document.body
+      document.getElementById("site-overlays") ?? document.body,
     );
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-background/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
-        <div
-          className={`relative grid min-h-16 grid-cols-[1fr_auto] items-center gap-3 sm:min-h-[4.5rem] lg:grid-cols-[1fr_auto_1fr] ${siteShell}`}
-        >
+      <header className="sticky top-0 z-50 border-b border-foreground/80 bg-background/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl backdrop-saturate-150">
+        <div className={`flex min-h-16 items-stretch justify-between gap-3 ${siteShell}`}>
           <Link
             href={routes.home}
-            className={`group/logo flex w-fit min-w-0 shrink cursor-pointer items-center gap-2.5 justify-self-start ${brandMark} sm:gap-3`}
+            className={`group/logo flex min-w-0 shrink items-center gap-2.5 pr-4 ${brandMark} sm:gap-3 lg:border-r lg:border-foreground/15 lg:pr-8`}
           >
-            <SiteLogo className="shrink-0 transition-transform duration-300 ease-out group-hover/logo:scale-105" />
-            <span className="truncate">{site.brand}</span>
+            <SiteLogo className="shrink-0" />
+            <span className="truncate">
+              {site.brand}
+              <span className="text-highlight">.</span>
+            </span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden justify-self-center lg:block">
-            <ul className="flex items-center gap-1 lg:gap-2">
+          <nav aria-label="Primary" className="hidden flex-1 lg:flex">
+            <ul className="flex w-full items-stretch">
               {mainNav.map((item) => {
-                const active = pathname === item.href;
+                const active = isActive(item.href);
                 return (
-                  <li key={item.href} className="shrink-0">
+                  <li key={item.href} className="flex flex-1 border-r border-foreground/15">
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`relative inline-flex min-h-10 cursor-pointer items-center justify-center px-3 py-1.5 ${navLink} transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight ${
-                        active
-                          ? "text-foreground"
-                          : "text-muted hover:text-foreground"
+                      className={`group relative flex w-full items-center justify-center gap-2 overflow-hidden px-4 ${navLink} transition-colors duration-500 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-highlight ${
+                        active ? "text-foreground" : "text-muted hover:text-foreground"
                       }`}
                     >
-                      {item.label}
+                      {/* Label rolls up on hover */}
+                      <span className="relative block overflow-hidden">
+                        <span className="block transition-transform duration-500 ease-out-soft group-hover:-translate-y-full">
+                          {item.label}
+                        </span>
+                        <span className="absolute inset-0 block translate-y-full transition-transform duration-500 ease-out-soft group-hover:translate-y-0" aria-hidden>
+                          {item.label}
+                        </span>
+                      </span>
                       {active ? (
-                        <span
-                          className="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-foreground"
+                        <motion.span
+                          layoutId="nav-underline"
+                          className="absolute inset-x-0 bottom-[-1px] h-[3px] bg-highlight"
+                          transition={{ type: "spring", stiffness: 380, damping: 36 }}
                           aria-hidden
                         />
-                      ) : null}
+                      ) : (
+                        <span
+                          className="absolute inset-x-0 bottom-[-1px] h-[3px] origin-left scale-x-0 bg-highlight/40 transition-transform duration-500 ease-out-soft group-hover:scale-x-100"
+                          aria-hidden
+                        />
+                      )}
                     </Link>
                   </li>
                 );
@@ -215,25 +226,34 @@ export function SiteHeader() {
             </ul>
           </nav>
 
-          <div className="flex min-w-0 shrink items-center justify-end gap-2 justify-self-end sm:gap-3">
+          <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3 lg:pl-6">
             <ThemeToggle />
-
+            <Link
+              href={routes.contact}
+              className="group hidden h-10 items-center gap-2 rounded-full bg-foreground pl-4 pr-1.5 text-[0.8125rem] font-semibold tracking-[-0.01em] text-background xl:inline-flex"
+            >
+              Let&apos;s talk
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-highlight text-white transition-transform duration-500 ease-out-soft group-hover:rotate-45">
+                <ArrowUpRight size={13} />
+              </span>
+            </Link>
             <button
               type="button"
               onClick={() => setIsOpen(true)}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border/80 bg-surface text-foreground transition-colors hover:bg-background/80 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight dark:bg-surface-elevated/80 dark:hover:bg-background/10 lg:hidden"
+              className="flex h-10 items-center gap-2 rounded-full border border-foreground/25 pl-4 pr-3 text-[0.8125rem] font-semibold text-foreground transition-colors duration-500 hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight lg:hidden"
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
               aria-label="Open main menu"
             >
-              <div className="relative flex h-4 w-4 flex-col justify-between">
-                <span className="h-0.5 w-4 rounded-full bg-current" />
-                <span className="h-0.5 w-4 rounded-full bg-current" />
-                <span className="h-0.5 w-4 rounded-full bg-current" />
-              </div>
+              <span aria-hidden>Menu</span>
+              <span className="flex w-4 flex-col gap-[4px]" aria-hidden>
+                <span className="h-[1.5px] w-4 bg-current" />
+                <span className="h-[1.5px] w-2.5 bg-current" />
+              </span>
             </button>
           </div>
         </div>
+        <ScrollProgress />
       </header>
       {menu}
     </>

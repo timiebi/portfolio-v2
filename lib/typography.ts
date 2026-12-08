@@ -1,83 +1,102 @@
 /**
- * Type system
+ * Type system — Swiss editorial poster
  *
- * Space Grotesk → display (`font-display`)
- * IBM Plex Sans → body, UI, labels (`font-sans`; `font-mono` maps here too)
- * Caveat → annotations (`font-hand`)
+ * Inter Tight  → display + body (`font-display`, `font-sans`)
+ * Instrument Serif → italic accents (`font-serif italic`)
+ * JetBrains Mono → dates and small meta (`font-mono`)
  *
- * Scale: 11 / 12 / 14 / 16 / 17–18 / 20 / 24 / 40 / 92
- * Large display tightens. Small caps open. Body sits slightly tight (−0.011em).
+ * Display runs heavy and tight; labels are small, sentence-case, plain.
  */
 
-const labelUpper =
-  "font-mono text-[11px] font-medium uppercase tracking-[0.16em]";
+const labelUpper = "text-[0.8125rem] font-medium tracking-[-0.005em]";
 
-/** Section kicker — highlight */
-export const eyebrowHighlight = `${labelUpper} text-highlight`;
+/** Section kicker — accent */
+export const eyebrowHighlight = `${labelUpper} text-highlight-ink`;
 
 /** Section kicker / quiet label */
 export const eyebrowMuted = `${labelUpper} text-muted`;
 
+/** Micro label — ink */
+export const microLabel = `${labelUpper} text-foreground`;
+
 /** Footer legal, copyright */
-export const monoLegal = "font-mono text-[11px] uppercase tracking-[0.16em] text-muted";
+export const monoLegal = `${labelUpper} text-muted`;
 
 /** Quiet sentence-case meta */
 export const monoFine = "font-mono text-[11px] leading-normal text-muted";
 
 /** Secondary meta, dates in lists */
-export const monoCaption =
-  "font-mono text-[12px] leading-[1.5] tracking-[0.01em] text-muted";
+export const monoCaption = "font-mono text-[11.5px] leading-[1.5] tracking-[0.02em] text-muted";
 
-/** Uppercase inline link */
+/** Quiet inline link */
 export const monoLink = `${labelUpper} text-muted`;
 
 /** Chips / tags */
-export const monoTag =
-  "font-mono text-[11px] font-medium tracking-[0.02em] text-foreground/90";
+export const monoTag = "text-[0.8125rem] font-medium tracking-[-0.005em] text-foreground";
 
 /** Project year · role */
 export const projectMetaRow = `flex flex-wrap items-center gap-x-3 gap-y-1 ${labelUpper} text-muted`;
 
-/** Hero name — 92px cap, all-caps in the component */
-export const heroTitle =
-  "font-display text-[clamp(2.15rem,8vw+0.5rem,5.75rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-balance text-foreground";
+/** Poster-scale wordmark */
+export const posterTitle =
+  "font-display font-black uppercase leading-[0.8] tracking-[-0.065em] text-foreground";
 
-/** Page / section H2 */
+/** Hero name — legacy export */
+export const heroTitle =
+  "font-display text-[clamp(2.6rem,9vw,7rem)] font-extrabold leading-[0.9] tracking-[-0.055em] text-balance text-foreground";
+
+/** Page title — giant */
+export const pageTitle =
+  "font-display text-[clamp(3rem,12.5vw,10rem)] font-black uppercase leading-[0.82] tracking-[-0.065em] text-foreground";
+
+/** Section H2 */
 export const sectionTitle =
-  "font-display text-[clamp(1.5rem,2.4vw+0.9rem,2.5rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-balance text-foreground";
+  "font-display text-[clamp(2rem,4.6vw+0.6rem,4.25rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-balance text-foreground";
 
 /** Card / article title */
 export const cardTitle =
-  "font-display text-[1.125rem] font-semibold leading-[1.22] tracking-[-0.025em] text-pretty text-foreground sm:text-[1.25rem]";
+  "font-display text-[1.25rem] font-bold leading-[1.12] tracking-[-0.035em] text-pretty text-foreground sm:text-[1.375rem]";
 
 /** Featured card title */
 export const cardTitleLg =
-  "font-display text-[1.25rem] font-semibold leading-[1.18] tracking-[-0.028em] text-pretty text-foreground sm:text-[1.5rem]";
+  "font-display text-[1.6rem] font-extrabold leading-[1.02] tracking-[-0.045em] text-pretty text-foreground sm:text-[2.1rem]";
 
 /** Header wordmark */
 export const brandMark =
-  "font-display text-[1.0625rem] font-semibold tracking-[-0.03em] text-foreground sm:text-[1.125rem]";
+  "font-display text-[1.0625rem] font-extrabold tracking-[-0.045em] text-foreground sm:text-[1.15rem]";
 
 /** Hero / about lead */
 export const bodyLead =
-  "text-[1.0625rem] leading-[1.7] tracking-[-0.011em] text-pretty sm:text-lg sm:leading-[1.68]";
+  "text-[1.0625rem] leading-[1.62] tracking-[-0.012em] text-pretty sm:text-[1.125rem]";
 
 /** Default paragraph */
-export const bodyCopy = "text-base leading-[1.7] tracking-[-0.011em] text-pretty";
+export const bodyCopy = "text-base leading-[1.65] tracking-[-0.011em] text-pretty";
 
 /** Supporting copy */
-export const bodySmall =
-  "text-sm leading-[1.65] tracking-[-0.01em] text-pretty text-muted";
+export const bodySmall = "text-[0.9375rem] leading-[1.6] tracking-[-0.01em] text-pretty text-muted";
 
 /** Primary nav */
-export const navLink = "text-[0.9375rem] font-medium tracking-[-0.01em]";
+export const navLink = "text-[0.875rem] font-semibold tracking-[-0.015em]";
 
 /** Buttons */
-export const buttonLabel = "text-sm font-semibold tracking-[-0.01em]";
+export const buttonLabel = "text-[0.9375rem] font-semibold tracking-[-0.015em]";
 
-/** Text links (All insights, All work) */
-export const textLink = "text-sm font-medium tracking-[-0.01em]";
+/** Text links */
+export const textLink = "text-sm font-semibold tracking-[-0.015em]";
 
 /** Section heading supporting line */
 export const sectionDescription =
-  "w-full max-w-none text-pretty text-sm leading-[1.65] tracking-[-0.01em] text-muted sm:max-w-md md:text-[0.9375rem] lg:max-w-lg lg:text-base lg:leading-[1.65]";
+  "w-full max-w-md text-pretty text-[0.9375rem] leading-[1.6] tracking-[-0.01em] text-muted lg:text-base";
+
+/* ───────────── Buttons (pill system) ───────────── */
+
+const pillBase = `group inline-flex h-12 min-h-12 touch-manipulation items-center justify-center gap-2.5 rounded-full px-6 ${buttonLabel} transition-[background-color,border-color,color,box-shadow] duration-500 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight`;
+
+/** Accent pill — the one loud action on a screen */
+export const pillAccent = `${pillBase} bg-highlight text-white hover:bg-highlight-ink`;
+
+/** Ink pill */
+export const pillInk = `${pillBase} bg-foreground text-background`;
+
+/** Outline pill */
+export const pillOutline = `${pillBase} border border-foreground/20 bg-surface-elevated/60 text-foreground hover:border-foreground/45 hover:bg-surface-elevated`;

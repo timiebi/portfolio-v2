@@ -9,6 +9,15 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    title: "Building AI-Powered Email Workflows with Resend MCP and Claude Code",
+    description:
+      "A sandbox walkthrough of wiring Claude Code to Resend's MCP server to build and debug a password-reset email pipeline — with permission rules and a send-firewall hook as guardrails, plus a deliberate webhook outage the AI investigates and recovers from.",
+    href: "https://timiebi.hashnode.dev/resend-mcp-claude-code-ai-email-workflows",
+    date: "December 3, 2026",
+    readTime: "22 min read",
+    tags: ["Resend", "Claude Code", "MCP", "Webhooks"],
+  },
+  {
     title: "Frontend Security in Fintech",
     description:
       "Fintech is unforgiving — a frontend bug can expose accounts, balances, and the ability to move money. Seven vulnerabilities I see most often, from tokens in localStorage to missing CSRF, with practical fixes from production work.",

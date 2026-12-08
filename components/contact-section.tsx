@@ -1,9 +1,10 @@
 "use client";
 
-import { FadeIn } from "@/components/fade-in";
-import { SectionHeading } from "@/components/section-heading";
+import { FadeIn, RevealLines } from "@/components/fade-in";
+import { BlobArt } from "@/components/blob-art";
+import { ArrowRight, ArrowUpRight, CheckIcon, FileIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/icons";
 import { site } from "@/lib/site";
-import { bodySmall, buttonLabel, cardTitleLg, eyebrowHighlight, eyebrowMuted } from "@/lib/typography";
+import { Magnetic } from "@/components/motion";
 import { FormEvent, useState } from "react";
 
 type ContactSectionProps = {
@@ -12,10 +13,24 @@ type ContactSectionProps = {
   description?: string;
 };
 
+const labelCls = "text-[0.8125rem] font-semibold tracking-[-0.005em] text-muted";
+const pillAccent =
+  "group relative inline-flex h-12 min-h-12 touch-manipulation items-center justify-center gap-2.5 rounded-full px-6 text-[0.9375rem] font-semibold tracking-[-0.01em] transition-[background-color,border-color,color,box-shadow] duration-500 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight bg-highlight text-white hover:bg-highlight-ink";
+
+/* Soft pill-bar inputs */
+const field =
+  "mt-2 w-full rounded-full border-0 bg-surface-elevated px-6 py-4 text-[1.0625rem] font-medium text-foreground shadow-soft ring-1 ring-foreground/5 placeholder:font-normal placeholder:text-muted/60 outline-hidden transition-[box-shadow] duration-300 hover:ring-foreground/15 focus:ring-2 focus:ring-highlight";
+
+const socials = [
+  { label: "GitHub", href: site.social.github, Icon: GitHubIcon },
+  { label: "LinkedIn", href: site.social.linkedin, Icon: LinkedInIcon },
+  { label: "Resume", href: site.cv, Icon: FileIcon },
+] as const;
+
 export function ContactSection({
   kicker = "Contact",
   title = "Say what you need.",
-  description = "Brief context beats a polished pitch. I read everything;",
+  description = "Brief context beats a polished pitch. I read everything.",
 }: ContactSectionProps) {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -28,7 +43,6 @@ export function ContactSection({
       setError("Please fill out all fields.");
       return;
     }
-    // Simple email regex
     if (!/\S+@\S+\.\S+/.test(formData.email)) {
       setError("Please enter a valid email address.");
       return;
@@ -40,18 +54,11 @@ export function ContactSection({
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
-
       const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || "Failed to send message.");
-      }
-
+      if (!response.ok) throw new Error(data.error || "Failed to send message.");
       setIsSent(true);
       setFormData({ name: "", email: "", message: "" });
     } catch {
@@ -64,65 +71,76 @@ export function ContactSection({
 
   return (
     <section className="min-w-0" aria-labelledby="contact-heading">
-      <FadeIn>
-        <SectionHeading
-          index={kicker}
-          title={title}
-          titleId="contact-heading"
-          description={description}
-        />
-      </FadeIn>
-
-      {isSent ? (
-        <FadeIn delay={0.06}>
-          <div className="relative min-w-0 overflow-hidden rounded-2xl border border-border bg-surface/30 p-8 dark:bg-surface-elevated/10 sm:rounded-3xl sm:p-12 md:p-16 text-center backdrop-blur-xs">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-highlight/10 text-highlight mb-6">
-              <svg
-                width="28"
-                height="28"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-            </div>
-            <h3 className={`${cardTitleLg} mb-3`}>
-              Message Sent!
-            </h3>
-            <p className={`${bodySmall} mx-auto max-w-sm mb-8`}>
-              Thank you for reaching out. I read every message and will get back to you as soon as there is a fit.
+      <header className="mb-14 grid min-w-0 items-center gap-10 sm:mb-20 lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-7">
+          {kicker ? (
+            <FadeIn y={8}>
+              <p className="mb-5 flex items-center gap-2 text-[0.8125rem] font-medium text-highlight-ink">
+                <span className="h-1.5 w-1.5 rounded-full bg-highlight" aria-hidden />
+                {kicker}
+              </p>
+            </FadeIn>
+          ) : null}
+          <h1
+            id="contact-heading"
+            className="min-w-0 font-display text-[clamp(3rem,8.5vw,7rem)] font-black leading-[0.9] tracking-[-0.06em] text-foreground"
+          >
+            <RevealLines lines={[title]} animateOnMount />
+          </h1>
+          <FadeIn delay={0.25}>
+            <p className="mt-6 max-w-md text-pretty text-[1.0625rem] leading-[1.6] text-muted">
+              {description || "A project, a role, or just a hello — tell me a little and I'll take it from there."}
             </p>
-            <button
-              onClick={() => setIsSent(false)}
-              className={`inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-border bg-surface px-6 ${buttonLabel} text-foreground transition-all duration-200 hover:border-highlight/35 hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight dark:bg-surface-elevated/80`}
-            >
-              Send another message
-            </button>
-          </div>
+          </FadeIn>
+        </div>
+        <FadeIn delay={0.1} className="mx-auto hidden w-full max-w-[22rem] sm:block lg:col-span-5 lg:max-w-[24rem] lg:justify-self-end">
+          <BlobArt flip />
         </FadeIn>
-      ) : (
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Form */}
-          <div className="lg:col-span-7">
-            <FadeIn delay={0.06}>
-              <form
-                onSubmit={handleSubmit}
-                className="relative min-w-0 overflow-hidden rounded-2xl border border-border bg-surface/30 p-6 dark:bg-surface-elevated/10 sm:rounded-3xl sm:p-8 backdrop-blur-xs space-y-6"
-              >
-                {error && (
-                  <div role="alert" className="p-3 text-xs font-semibold text-rose-500 bg-rose-500/10 rounded-lg border border-rose-500/25">
+      </header>
+
+      <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
+        <div className="min-w-0 lg:col-span-7">
+          {isSent ? (
+            <FadeIn>
+              <div className="relative overflow-hidden rounded-[32px] bg-ink p-8 text-paper sm:p-12">
+                <span className="absolute -right-16 -top-16 aspect-square w-64 rounded-full bg-highlight" aria-hidden />
+                <span className="absolute bottom-10 right-24 aspect-square w-16 rounded-full bg-orange" aria-hidden />
+                <div className="relative">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-paper text-ink">
+                    <CheckIcon size={24} />
+                  </span>
+                  <p className="mt-8 font-display text-[clamp(2.2rem,5vw,3.5rem)] font-extrabold leading-[1] tracking-[-0.04em]">
+                    Message sent<span className="text-highlight">.</span>
+                  </p>
+                  <p className="mt-4 max-w-sm text-[0.9375rem] leading-[1.6] text-paper/70">
+                    Thank you for reaching out. I read every message and will get back to you as soon as there is a fit.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setIsSent(false)}
+                    className="mt-8 inline-flex h-12 items-center rounded-full border border-paper/30 px-6 text-[0.9375rem] font-semibold text-paper transition-colors hover:bg-paper hover:text-ink"
+                  >
+                    Send another message
+                  </button>
+                </div>
+              </div>
+            </FadeIn>
+          ) : (
+            <FadeIn delay={0.05}>
+              <form onSubmit={handleSubmit} noValidate className="space-y-8">
+                {error ? (
+                  <div
+                    role="alert"
+                    className="rounded-2xl border border-highlight/40 bg-highlight/10 px-4 py-3 text-sm font-medium text-highlight-ink"
+                  >
                     {error === "send-failed" ? (
                       <>
                         Your message couldn&apos;t be sent right now.{" "}
                         <a
                           href={`mailto:${site.email}?subject=${encodeURIComponent(`Portfolio Message from ${formData.name}`)}&body=${encodeURIComponent(
-                            `From: ${formData.name} <${formData.email}>\n\nMessage:\n${formData.message}`
+                            `From: ${formData.name} <${formData.email}>\n\nMessage:\n${formData.message}`,
                           )}`}
-                          className="underline underline-offset-2 hover:text-rose-400"
+                          className="underline underline-offset-2"
                         >
                           Send it from your email app instead
                         </a>
@@ -132,278 +150,131 @@ export function ContactSection({
                       error
                     )}
                   </div>
-                )}
-                <div className="space-y-2 group">
-                  <label
-                    htmlFor="name"
-                    className={`block ${eyebrowMuted} transition-colors group-focus-within:text-highlight`}
-                  >
-                    Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full rounded-xl border border-border bg-background/50 px-4 py-3.5 text-base tracking-[-0.011em] text-foreground placeholder-muted/40 transition-all duration-200 outline-hidden hover:border-border/120 focus:border-highlight focus:ring-3 focus:ring-highlight/10 dark:bg-background/25 sm:text-sm"
-                    placeholder="Your name"
-                  />
+                ) : null}
+
+                <div className="grid gap-8 sm:grid-cols-2 sm:gap-6">
+                  <div className="group">
+                    <label htmlFor="name" className={`${labelCls} block transition-colors group-focus-within:text-highlight-ink`}>
+                      Your name
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      required
+                      autoComplete="name"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className={field}
+                      placeholder="Jane Doe"
+                    />
+                  </div>
+                  <div className="group">
+                    <label htmlFor="email" className={`${labelCls} block transition-colors group-focus-within:text-highlight-ink`}>
+                      Email address
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      required
+                      autoComplete="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className={field}
+                      placeholder="you@company.com"
+                    />
+                  </div>
                 </div>
 
-                <div className="space-y-2 group">
-                  <label
-                    htmlFor="email"
-                    className={`block ${eyebrowMuted} transition-colors group-focus-within:text-highlight`}
-                  >
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full rounded-xl border border-border bg-background/50 px-4 py-3.5 text-base tracking-[-0.011em] text-foreground placeholder-muted/40 transition-all duration-200 outline-hidden hover:border-border/120 focus:border-highlight focus:ring-3 focus:ring-highlight/10 dark:bg-background/25 sm:text-sm"
-                    placeholder="email@example.com"
-                  />
-                </div>
-
-                <div className="space-y-2 group">
-                  <label
-                    htmlFor="message"
-                    className={`block ${eyebrowMuted} transition-colors group-focus-within:text-highlight`}
-                  >
-                    Message
+                <div className="group">
+                  <label htmlFor="message" className={`${labelCls} block transition-colors group-focus-within:text-highlight-ink`}>
+                    How can I help?
                   </label>
                   <textarea
                     id="message"
                     name="message"
                     required
-                    rows={5}
+                    rows={4}
                     maxLength={5000}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full resize-none rounded-xl border border-border bg-background/50 px-4 py-3.5 text-base tracking-[-0.011em] text-foreground placeholder-muted/40 transition-all duration-200 outline-hidden hover:border-border/120 focus:border-highlight focus:ring-3 focus:ring-highlight/10 dark:bg-background/25 sm:text-sm"
-                    placeholder="Tell me about your project, team, or opportunity..."
+                    className={`${field} resize-none rounded-[28px] leading-[1.4]`}
+                    placeholder="Tell me about your project, team, or opportunity…"
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className={`group relative flex min-h-12 w-full cursor-pointer touch-manipulation items-center justify-center gap-2.5 rounded-full bg-foreground px-8 ${buttonLabel} text-background transition-all duration-300 hover:bg-foreground/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight disabled:cursor-not-allowed disabled:opacity-50`}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <svg
-                        className="h-4 w-4 animate-spin text-background"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                      >
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                        />
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                        />
-                      </svg>
-                      <span>Sending...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Send Message</span>
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="transition-transform duration-300 ease-out group-hover:translate-x-1"
-                      >
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                      </svg>
-                    </>
-                  )}
-                </button>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <p className="text-[0.875rem] text-muted">I read every message.</p>
+                  <Magnetic>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className={`${pillAccent} h-14 px-8 disabled:translate-y-0 disabled:opacity-60`}
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden />
+                        <span>Sending…</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Send message</span>
+                        <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                      </>
+                    )}
+                  </button>
+                  </Magnetic>
+                </div>
               </form>
             </FadeIn>
-          </div>
-
-          {/* Right Column: Direct Info & Social Cards */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            {/* Direct Email Card */}
-            <FadeIn delay={0.12} className="h-full">
-              <div className="relative h-full overflow-hidden rounded-2xl border border-border bg-surface/30 p-6 dark:bg-surface-elevated/10 sm:p-8 backdrop-blur-xs flex flex-col justify-between">
-                <div
-                  className="pointer-events-none absolute -right-8 -top-8 h-36 w-36 opacity-30 dark:opacity-20"
-                  style={{
-                    background:
-                      "radial-gradient(circle at center, var(--highlight) 0%, transparent 70%)",
-                  }}
-                />
-                <div className="relative space-y-4">
-                  <p className={eyebrowHighlight}>Direct Email</p>
-                  <div className="min-w-0 max-w-full">
-                    <a
-                      href={`mailto:${site.email}`}
-                      className="inline-block cursor-pointer break-all font-display text-[clamp(1rem,4.2vw,1.5rem)] font-semibold leading-[1.2] tracking-[-0.025em] text-foreground transition-colors hover:text-highlight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight"
-                    >
-                      {site.email}
-                    </a>
-                  </div>
-                  <p className={`${bodySmall} max-w-md`}>
-                    For recruiting or collaboration opportunities, feel free to drop a line directly. I
-                    read everything.
-                  </p>
-                </div>
-              </div>
-            </FadeIn>
-
-            {/* Social Cards */}
-            <FadeIn delay={0.18}>
-              <div className="relative overflow-hidden rounded-2xl border border-border bg-surface/30 p-6 dark:bg-surface-elevated/10 sm:p-8 backdrop-blur-xs">
-                <div className="relative space-y-4">
-                  <p className={eyebrowHighlight}>Social Networks</p>
-                  <div className="flex flex-col gap-3">
-                    <a
-                      href={site.social.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex h-11 items-center justify-between rounded-xl border border-border bg-background/50 px-5 text-sm font-medium tracking-[-0.01em] text-foreground transition-all duration-300 hover:border-highlight/35 hover:bg-surface-elevated dark:bg-background/25"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <svg
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="text-muted transition-colors group-hover:text-highlight"
-                        >
-                          <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                          <path d="M9 18c-4.51 2-5-2-7-2" />
-                        </svg>
-                        GitHub
-                      </span>
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="text-muted transition-transform duration-300 group-hover:translate-x-0.5"
-                      >
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                      </svg>
-                    </a>
-                    <a
-                      href={site.social.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex h-11 items-center justify-between rounded-xl border border-border bg-background/50 px-5 text-sm font-medium tracking-[-0.01em] text-foreground transition-all duration-300 hover:border-highlight/35 hover:bg-surface-elevated dark:bg-background/25"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <svg
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="text-muted transition-colors group-hover:text-highlight"
-                        >
-                          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                          <rect width="4" height="12" x="2" y="9" />
-                          <circle cx="4" cy="4" r="2" />
-                        </svg>
-                        LinkedIn
-                      </span>
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="text-muted transition-transform duration-300 group-hover:translate-x-0.5"
-                      >
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                      </svg>
-                    </a>
-                    <a
-                      href={site.cv}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex h-11 items-center justify-between rounded-xl border border-border bg-background/50 px-5 text-sm font-medium tracking-[-0.01em] text-foreground transition-all duration-300 hover:border-highlight/35 hover:bg-surface-elevated dark:bg-background/25"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <svg
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="text-muted transition-colors group-hover:text-highlight"
-                        >
-                          <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-                          <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                          <path d="M10 9H8" />
-                          <path d="M16 13H8" />
-                          <path d="M16 17H8" />
-                        </svg>
-                        Resume
-                      </span>
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="text-muted transition-transform duration-300 group-hover:translate-x-0.5"
-                      >
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </FadeIn>
-          </div>
+          )}
         </div>
-      )}
+
+        <aside className="min-w-0 lg:col-span-5 lg:pl-8">
+          <FadeIn delay={0.1}>
+            <p className="text-[0.9375rem] font-semibold text-foreground">Prefer email?</p>
+            <a
+              href={`mailto:${site.email}`}
+              className="group mt-4 flex min-h-16 items-center gap-3 rounded-full bg-foreground p-1.5 pr-5 text-background transition-colors duration-500 hover:bg-highlight hover:text-white"
+            >
+              <span className="flex h-13 w-13 shrink-0 items-center justify-center rounded-full bg-background/10">
+                <MailIcon size={18} />
+              </span>
+              <span className="h-2 w-2 shrink-0 rounded-full bg-orange" aria-hidden />
+              <span className="min-w-0 flex-1 truncate text-[0.9375rem] font-semibold tracking-[-0.015em]">{site.email}</span>
+              <ArrowUpRight size={16} className="shrink-0 transition-transform duration-500 ease-out-soft group-hover:rotate-45" />
+            </a>
+          </FadeIn>
+
+          <FadeIn delay={0.16} className="mt-10">
+            <p className="text-[0.9375rem] font-semibold text-foreground">Find me elsewhere</p>
+            <ul className="mt-4 space-y-3">
+              {socials.map(({ label, href, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex h-16 items-center gap-4 rounded-full bg-surface-elevated p-1.5 pr-5 text-foreground ring-1 ring-foreground/10 transition-shadow duration-500 hover:ring-highlight/60"
+                  >
+                    <span className="flex h-13 w-13 shrink-0 items-center justify-center rounded-full bg-background text-foreground transition-colors duration-500 group-hover:bg-highlight group-hover:text-white">
+                      <Icon size={18} />
+                    </span>
+                    <span className="text-[1rem] font-semibold tracking-[-0.02em]">{label}</span>
+                    {/* Wire with two nodes — turns red on hover */}
+                    <span className="relative mx-1 h-px flex-1 bg-foreground/25 transition-colors duration-500 group-hover:bg-highlight" aria-hidden>
+                      <span className="absolute -top-[3px] left-0 h-[7px] w-[7px] rounded-full bg-foreground transition-colors duration-500 group-hover:bg-highlight" />
+                      <span className="absolute -top-[3px] right-0 h-[7px] w-[7px] rounded-full bg-foreground transition-colors duration-500 group-hover:bg-highlight" />
+                    </span>
+                    <ArrowUpRight size={16} className="shrink-0 transition-transform duration-500 ease-out-soft group-hover:rotate-45" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </FadeIn>
+        </aside>
+      </div>
     </section>
   );
 }

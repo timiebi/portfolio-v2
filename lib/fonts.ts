@@ -1,31 +1,33 @@
-import { Caveat, IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
+import { Instrument_Serif, Inter_Tight, JetBrains_Mono } from "next/font/google";
 
 /**
- * Type system:
- * - Space Grotesk → headings / display (`--font-space-grotesk`, `font-display`)
- * - IBM Plex Sans → body, UI, labels (`--font-ibm-plex-sans`, `font-sans` and `font-mono`)
- * - Caveat → handwritten annotations (`--font-caveat`, `font-hand`)
+ * Type system — Swiss editorial poster:
+ * - Inter Tight → display + body (`font-display`, `font-sans`)
+ * - Instrument Serif → italic accents inside headlines (`font-serif`)
+ * - JetBrains Mono → dates and small meta (`font-mono`)
  *
- * `font-mono` maps to IBM Plex Sans so label/meta classes stay in the same family.
+ * Inter Tight and JetBrains Mono are variable fonts: leaving `weight` out ships
+ * one file per style instead of one per weight.
  */
-export const ibmPlexSans = IBM_Plex_Sans({
-  variable: "--font-ibm-plex-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-export const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
-
-export const caveat = Caveat({
-  variable: "--font-caveat",
+export const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
   display: "swap",
 });
 
-export const fontVariables = `${ibmPlexSans.variable} ${spaceGrotesk.variable} ${caveat.variable}`;
+export const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+export const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+
+export const fontVariables = `${interTight.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`;
