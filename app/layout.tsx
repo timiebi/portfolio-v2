@@ -12,11 +12,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Timiebi Nicholas Kosu — Senior Frontend Engineer",
+    default: "Timiebi Nicholas Kosu — Senior Software Engineer · Next.js, React & AI",
     template: "%s · Timiebi Nicholas Kosu",
   },
   description:
-    "Timiebi Nicholas Kosu — Senior Frontend Engineer & UI/UX Designer. Specializing in high-performance Next.js, React applications, custom animations, accessibility, and pixel-perfect design systems.",
+    "Timiebi Nicholas Kosu — Senior Software Engineer building fast, accessible products with Next.js, React, TypeScript and AI. From polished interfaces to AI-powered features and workflows.",
   keywords: [
     "Timiebi Nicholas Kosu",
     "Senior Frontend Engineer",
@@ -27,22 +27,29 @@ export const metadata: Metadata = {
     "Web Performance Engineer",
     "Accessibility Specialist",
     "TypeScript",
+    "AI",
+    "AI Engineer",
+    "AI Integrations",
+    "AI Agents",
+    "LLM Applications",
+    "Claude",
+    "MCP",
   ],
   authors: [{ name: "Timiebi Nicholas Kosu" }],
   creator: "Timiebi Nicholas Kosu",
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "Timiebi Nicholas Kosu — Senior Frontend Engineer",
+    title: "Timiebi Nicholas Kosu — Senior Software Engineer · Next.js, React & AI",
     description:
-      "Senior Frontend Engineer specializing in Next.js, React, and web performance. Custom interaction design, responsive layouts, and zero-overhead performance optimization.",
+      "Senior Software Engineer working with Next.js, React, TypeScript and AI — polished interfaces, fast performance and AI-powered features.",
     siteName: "Timiebi Nicholas Kosu Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Timiebi Nicholas Kosu — Senior Frontend Engineer",
+    title: "Timiebi Nicholas Kosu — Senior Software Engineer · Next.js, React & AI",
     description:
-      "Senior Frontend Engineer specializing in Next.js, React, and web performance. Custom interaction design, responsive layouts, and zero-overhead performance optimization.",
+      "Senior Software Engineer working with Next.js, React, TypeScript and AI — polished interfaces, fast performance and AI-powered features.",
   },
   robots: {
     index: true,

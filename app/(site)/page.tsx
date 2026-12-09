@@ -7,9 +7,9 @@ import { routes } from "@/lib/routes";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Timiebi Nicholas Kosu — Senior Frontend Engineer",
+  title: "Timiebi Nicholas Kosu — Senior Software Engineer · Next.js, React & AI",
   description:
-    "Timiebi Nicholas Kosu — Senior Frontend Engineer. Building accessible, responsive, high-performance interfaces with Next.js, React, TypeScript, and clean UI/UX animations.",
+    "Timiebi Nicholas Kosu — Senior Software Engineer. Building accessible, high-performance products with Next.js, React, TypeScript and AI, from polished interfaces to AI-powered features.",
 };
 
 export default function HomePage() {

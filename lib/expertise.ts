@@ -10,6 +10,8 @@ export const expertise = [
   { label: "APIs, auth & real-time", slug: null },
   { label: "Neon (Postgres)", slug: "postgresql" },
   { label: "Render", slug: "render" },
+  { label: "AI", slug: null },
+  { label: "AI integrations & agents", slug: null },
   { label: "AI-assisted workflow", slug: "githubcopilot" },
   { label: "Design systems", slug: "storybook" },
   { label: "Testing & CI", slug: "vitest" },
